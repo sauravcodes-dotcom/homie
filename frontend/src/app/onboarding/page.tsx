@@ -258,7 +258,7 @@ export default function Onboarding() {
             value={draft.bio}
             onChange={(e) => set('bio', e.target.value)}
           />
-          <label className="flex items-start gap-3 rounded-2xl border border-line bg-surface-2 p-4">
+          <label className="flex items-start gap-3 rounded-[4px] border border-line bg-surface-2 p-4">
             <input
               type="checkbox"
               className="mt-1 size-4 accent-[var(--gold)]"
@@ -307,8 +307,8 @@ export default function Onboarding() {
 
   return (
     <div className="shell flex min-h-[calc(100dvh-10rem)] max-w-3xl flex-col py-10">
-      <div className="h-1.5 overflow-hidden rounded-full bg-surface-2" role="progressbar" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={step + 1}>
-        <div className="h-full rounded-full bg-gold transition-[width] duration-500 ease-out" style={{ width: `${((step + 1) / steps.length) * 100}%` }} />
+      <div className="h-1.5 overflow-hidden rounded-[3px] bg-surface-2" role="progressbar" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={step + 1}>
+        <div className="h-full rounded-[3px] bg-gold transition-[width] duration-500 ease-out" style={{ width: `${((step + 1) / steps.length) * 100}%` }} />
       </div>
       <p className="mt-4 text-sm font-bold tracking-widest text-ink-soft uppercase">
         {step + 1} of {steps.length}

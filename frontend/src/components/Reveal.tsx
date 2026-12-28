@@ -2,12 +2,13 @@
 
 import { motion } from 'motion/react'
 
-/** Fades and lifts content in as it scrolls into view. */
+/** Sets content down as it scrolls into view: a short drop that settles, like a course of
+ *  brick being laid. Always visible; only its position animates. */
 export function Reveal({
   children,
   delay = 0,
   className,
-  y = 36,
+  y = 14,
 }: {
   children: React.ReactNode
   delay?: number
@@ -17,10 +18,10 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-12% 0px' }}
-      transition={{ duration: 0.7, delay, ease: [0.2, 0.8, 0.2, 1] }}
+      initial={{ y: -y }}
+      whileInView={{ y: 0 }}
+      viewport={{ once: true, margin: '-8% 0px' }}
+      transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </motion.div>

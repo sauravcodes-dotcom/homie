@@ -75,7 +75,7 @@ function Browse() {
 
   return (
     <>
-      <PageHeader eyebrow="Open now" title="Listings">
+      <PageHeader title="Listings">
         Subleases, lease takeovers, rooms and roommate openings posted by USC students.
         {user?.has_profile && (
           <>

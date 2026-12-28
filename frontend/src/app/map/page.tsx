@@ -15,7 +15,7 @@ import { useApi } from '@/lib/hooks'
 // three.js only downloads when the 3D view is shown.
 const CityScene = dynamic(() => import('@/components/city/CityScene'), {
   ssr: false,
-  loading: () => <div className="skeleton h-full rounded-3xl" />,
+  loading: () => <div className="skeleton h-full rounded-[4px]" />,
 })
 
 type View = '3d' | 'flat'
@@ -70,13 +70,13 @@ export default function MapPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Around campus" title="How far is it, really?">
+      <PageHeader title="How far is it, really?">
         Every listing with a location. In 3D, pins stand taller the more a place costs, and gold
         rings ripple out to 5, 10, 15 and 20 minutes on foot from campus.
       </PageHeader>
 
       <div className="shell mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div role="tablist" aria-label="Map view" className="flex rounded-full border border-line bg-surface p-1">
+        <div role="tablist" aria-label="Map view" className="flex rounded-[3px] border border-line bg-surface p-1">
           {(['3d', 'flat'] as View[]).map((v) => (
             <button
               key={v}
@@ -84,9 +84,9 @@ export default function MapPage() {
               role="tab"
               aria-selected={view === v}
               onClick={() => choose(v)}
-              className={`relative rounded-full px-5 py-2 text-sm font-bold transition-colors ${view === v ? 'text-[#1d0808]' : 'text-ink-soft hover:text-ink'}`}
+              className={`relative rounded-[3px] px-5 py-2 text-sm font-bold transition-colors ${view === v ? 'text-[#1d0808]' : 'text-ink-soft hover:text-ink'}`}
             >
-              {view === v && <motion.span layoutId="map-view" className="absolute inset-0 -z-0 rounded-full bg-gold" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
+              {view === v && <motion.span layoutId="map-view" className="absolute inset-0 -z-0 rounded-[3px] bg-gold" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
               <span className="relative">{v === '3d' ? '3D city' : 'Flat map'}</span>
             </button>
           ))}
@@ -100,7 +100,7 @@ export default function MapPage() {
               onClick={() => setTypes((s) => (s.includes(t) ? s.filter((x) => x !== t) : [...s, t]))}
               className="select-pill flex items-center gap-2 py-1.5 text-sm"
             >
-              <span className="size-2.5 rounded-full" style={{ background: PIN_COLOR[t] }} aria-hidden />
+              <span className="size-2.5 rounded-[3px]" style={{ background: PIN_COLOR[t] }} aria-hidden />
               {TYPE_LABEL[t]}
             </button>
           ))}
@@ -129,11 +129,11 @@ export default function MapPage() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10, scale: 0.97 }}
                   transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute top-3 left-3 w-72 overflow-hidden rounded-2xl border border-gold/50 bg-bg/85 shadow-2xl backdrop-blur-xl"
+                  className="absolute top-3 left-3 w-72 overflow-hidden rounded-[4px] border border-gold/50 bg-bg/85 shadow-2xl backdrop-blur-xl"
                 >
                   <div className="relative h-28">
                     <ListingPhoto listing={{ id: selected.id, title: selected.title, photos: selected.photo ? [selected.photo] : [] }} className="size-full" />
-                    <button type="button" aria-label="Close" onClick={() => setPicked(null)} className="absolute top-2 right-2 grid size-7 place-items-center rounded-full bg-black/60 text-white">×</button>
+                    <button type="button" aria-label="Close" onClick={() => setPicked(null)} className="absolute top-2 right-2 grid size-7 place-items-center rounded-[3px] bg-black/60 text-white">×</button>
                   </div>
                   <div className="p-4">
                     <p className="display text-2xl font-extrabold">{usd(selected.monthly_rent)}<span className="font-sans text-sm font-medium text-ink-soft"> /mo</span></p>
@@ -165,7 +165,7 @@ export default function MapPage() {
                 >
                   <span className="min-w-0">
                     <span className="flex items-center gap-2">
-                      <span className="size-2 shrink-0 rounded-full" style={{ background: PIN_COLOR[p.listing_type] }} aria-hidden />
+                      <span className="size-2 shrink-0 rounded-[3px]" style={{ background: PIN_COLOR[p.listing_type] }} aria-hidden />
                       <span className="line-clamp-1 font-semibold">{p.title}</span>
                     </span>
                     <span className="text-sm text-ink-soft">

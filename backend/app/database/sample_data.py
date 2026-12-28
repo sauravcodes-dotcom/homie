@@ -326,6 +326,8 @@ def load_sample_data() -> None:
                 longitude=lng,
                 lifestyle=life,
                 photos=[],
+                # Local sample data: marked like the deployed demo inventory, so the UI labels it.
+                is_demo=True,
                 embedding=embedder.embed_one(listing_text(title, desc)),
             )
             db.add(row)

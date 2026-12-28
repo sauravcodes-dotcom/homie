@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google'
+import { Hanken_Grotesk, Marcellus, Marcellus_SC } from 'next/font/google'
 import { CommandPalette } from '@/components/CommandPalette'
-import { CursorGlow } from '@/components/CursorGlow'
 import { Footer } from '@/components/Footer'
 import { Gameday } from '@/components/Gameday'
 import { MotionProvider } from '@/components/MotionProvider'
@@ -9,24 +8,18 @@ import { Nav } from '@/components/Nav'
 import { AuthProvider } from '@/lib/auth'
 import './globals.css'
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
-  axes: ['wdth', 'opsz'],
-  variable: '--font-bricolage',
-  display: 'swap',
-})
-const instrument = Instrument_Sans({
-  subsets: ['latin'],
-  variable: '--font-instrument',
-  display: 'swap',
-})
+// Carved capitals for anything set in stone (Marcellus, Marcellus SC); Hanken Grotesk for
+// the working text people read and type.
+const marcellus = Marcellus({ subsets: ['latin'], weight: '400', variable: '--font-marcellus', display: 'swap' })
+const marcellusSC = Marcellus_SC({ subsets: ['latin'], weight: '400', variable: '--font-marcellus-sc', display: 'swap' })
+const hanken = Hanken_Grotesk({ subsets: ['latin'], variable: '--font-hanken', display: 'swap' })
 
 export const metadata: Metadata = {
   title: { default: 'HOMIE: Find your place. Find your people.', template: '%s | HOMIE' },
   description:
     'HOMIE is the student housing network for USC. Subleases, lease takeovers, rooms and roommates, matched by AI and backed by honest resident reviews.',
 }
-export const viewport: Viewport = { themeColor: '#990000' }
+export const viewport: Viewport = { themeColor: '#7f1a12' }
 
 // Applies a saved theme before first paint so there is no flash. "la" follows daylight in Los
 // Angeles (light from just before sunrise until sunset), matching laTheme() in ThemeToggle.
@@ -34,14 +27,13 @@ const themeScript = `try{var t=localStorage.getItem('homie-theme');if(t==='la'){
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${instrument.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${marcellus.variable} ${marcellusSC.variable} ${hanken.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         <AuthProvider>
           <MotionProvider>
-          <CursorGlow />
           <CommandPalette />
           <div className="relative z-10 flex min-h-dvh flex-col">
             <Gameday />

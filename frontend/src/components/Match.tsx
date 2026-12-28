@@ -5,7 +5,8 @@ import { useEffect } from 'react'
 import type { MatchResult } from '@/lib/api'
 import { FACTOR_LABEL } from '@/lib/format'
 
-const tone = (score: number) => (score >= 75 ? 'var(--ok)' : score >= 50 ? 'var(--gold)' : 'var(--bad)')
+// Strong fits wear the house accent (gold at night, cardinal by day); weaker ones warn.
+const tone = (score: number) => (score >= 75 ? 'var(--accent)' : score >= 50 ? 'var(--warn)' : 'var(--bad)')
 
 /** Circular match score that counts up when it appears or changes. */
 export function ScoreRing({ score, size = 76 }: { score: number; size?: number }) {
@@ -36,13 +37,13 @@ export function ScoreRing({ score, size = 76 }: { score: number; size?: number }
           fill="none"
           stroke={tone(score)}
           strokeWidth="9"
-          strokeLinecap="round"
+          strokeLinecap="butt"
           strokeDasharray={circumference}
           style={{ strokeDashoffset: offset }}
         />
       </svg>
       <motion.span
-        className="display absolute inset-0 grid place-items-center font-extrabold"
+        className="display absolute inset-0 grid place-items-center"
         style={{ fontSize: size * 0.36 }}
       >
         {text}
@@ -57,9 +58,9 @@ export function FactorBars({ match, dense = false }: { match: MatchResult; dense
       {match.factors.map((f, i) => (
         <li key={f.factor} className="grid grid-cols-[4.6rem_1fr] items-center gap-x-3 gap-y-1">
           <span className="text-sm font-semibold">{FACTOR_LABEL[f.factor]}</span>
-          <span className="h-2 overflow-hidden rounded-full bg-surface-2">
+          <span className="h-2 overflow-hidden rounded-[3px] bg-surface-2">
             <motion.span
-              className="block h-full rounded-full"
+              className="block h-full rounded-[3px]"
               style={{ background: tone(f.score * 100) }}
               initial={{ width: 0 }}
               animate={{ width: `${Math.max(4, f.score * 100)}%` }}

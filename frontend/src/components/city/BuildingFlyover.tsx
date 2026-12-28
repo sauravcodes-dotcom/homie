@@ -10,7 +10,7 @@ import type { CityPin } from './shared'
 
 const CityScene = dynamic(() => import('./CityScene'), {
   ssr: false,
-  loading: () => <div className="skeleton h-full rounded-3xl" />,
+  loading: () => <div className="skeleton h-full rounded-[4px]" />,
 })
 
 const CAMPUS = { lat: 34.0205, lng: -118.2856 }
@@ -84,7 +84,7 @@ export function BuildingFlyover({ building: b, rating }: { building: BuildingDet
       {cards.map((c, i) => (
         <motion.div
           key={c.kicker}
-          className={`pointer-events-none absolute ${c.at} max-w-[46%] rounded-2xl border bg-bg/75 px-4 py-3 shadow-2xl backdrop-blur-xl ${c.bad ? 'border-bad/50' : 'border-gold/40'}`}
+          className={`pointer-events-none absolute ${c.at} max-w-[46%] rounded-[4px] border bg-bg/75 px-4 py-3 shadow-2xl backdrop-blur-xl ${c.bad ? 'border-bad/50' : 'border-gold/40'}`}
           initial={{ opacity: 0, y: 14, scale: 0.94, filter: 'blur(6px)' }}
           animate={arrived ? { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' } : undefined}
           transition={{ delay: 0.15 + i * 0.14, type: 'spring', stiffness: 300, damping: 26 }}

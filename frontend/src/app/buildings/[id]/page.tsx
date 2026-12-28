@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { BuildingFlyover } from '@/components/city/BuildingFlyover'
 import { useParams } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { Empty, ErrorNote, StarInput, Stars, VerifiedBadge } from '@/components/Bits'
+import { Empty, ErrorNote, PageHeader, StarInput, Stars, VerifiedBadge } from '@/components/Bits'
 import {
   del,
   post,
@@ -26,7 +26,7 @@ function SourceBanner({ b, fetching }: { b: BuildingDetail; fetching: boolean })
   if (fetching) {
     return (
       <p className="chip chip-gold w-fit" role="status">
-        <span className="size-3 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden />
+        <span className="size-3 animate-spin rounded-[3px] border-2 border-current border-t-transparent" aria-hidden />
         Summarizing public reviews for this building…
       </p>
     )
@@ -42,7 +42,7 @@ function SourceBanner({ b, fetching }: { b: BuildingDetail; fetching: boolean })
   }
   if (b.insights_source === 'google') {
     return (
-      <div className="rounded-2xl border border-warn/40 bg-warn/10 p-4 text-sm leading-relaxed">
+      <div className="rounded-[4px] border border-warn/40 bg-warn/10 p-4 text-sm leading-relaxed">
         <p className="font-bold text-warn">Summary of public Google reviews</p>
         <p className="mt-1 text-ink-soft">
           This building has {b.review_count} HOMIE review{b.review_count === 1 ? '' : 's'} (fewer than {b.min_reviews}),
@@ -56,7 +56,7 @@ function SourceBanner({ b, fetching }: { b: BuildingDetail; fetching: boolean })
   }
   if (b.insights_source === 'homie_thin') {
     return (
-      <div className="rounded-2xl border border-line bg-surface-2 p-4 text-sm text-ink-soft">
+      <div className="rounded-[4px] border border-line bg-surface-2 p-4 text-sm text-ink-soft">
         Only {b.review_count} HOMIE review{b.review_count === 1 ? '' : 's'} so far, so treat this as early signal,
         not a pattern.
         {b.external.status === 'disabled' && ' A public-review summary is not available for this building.'}
@@ -89,9 +89,9 @@ function InsightsTable({ insights }: { insights: Insights }) {
             </td>
             <td className="py-2.5 text-right tabular-nums text-ink-soft">{c.negative} of {c.mentions}</td>
             <td className="py-2.5 pl-4">
-              <span className="block h-2 overflow-hidden rounded-full bg-surface-2">
+              <span className="block h-2 overflow-hidden rounded-[3px] bg-surface-2">
                 <motion.span
-                  className="block h-full rounded-full"
+                  className="block h-full rounded-[3px]"
                   style={{ background: c.is_recurring_issue ? 'var(--bad)' : 'var(--gold)' }}
                   initial={{ width: 0 }}
                   whileInView={{ width: `${c.negative_share * 100}%` }}
@@ -150,13 +150,13 @@ function AskPanel({ id, disabled }: { id: string; disabled: boolean }) {
       <div className="mt-4 grid max-h-[26rem] gap-4 overflow-y-auto" aria-live="polite">
         {turns.map((t, i) => (
           <div key={i} className="grid gap-2">
-            <p className="justify-self-end rounded-2xl rounded-br-md bg-cardinal px-4 py-2 text-[#fff6e3]">{t.question}</p>
+            <p className="justify-self-end rounded-[4px] rounded-br-[2px] bg-cardinal px-4 py-2 text-[#fff6e3]">{t.question}</p>
             {t.error ? (
               <ErrorNote message={t.error} />
             ) : !t.answer ? (
               <div className="skeleton h-16 w-3/4" />
             ) : (
-              <div className="rounded-2xl rounded-bl-md bg-surface-2 p-4">
+              <div className="rounded-[4px] rounded-bl-[2px] bg-surface-2 p-4">
                 <p className="leading-relaxed">{t.answer.answer}</p>
                 {t.answer.citations.length > 0 && (
                   <ul className="mt-3 grid gap-2">
@@ -333,11 +333,10 @@ export default function BuildingPage() {
   const shownRating = b.rating?.score ?? googleRating
 
   return (
-    <div className="shell py-12">
+    <>
+    <PageHeader title={b.name} sub={[b.address, b.neighborhood].filter(Boolean).join(' · ')} back={{ href: '/buildings', label: 'All buildings' }} />
+    <div className="shell py-4">
       <header>
-        <Link href="/buildings" className="text-sm font-bold text-accent">← All buildings</Link>
-        <h1 className="display mt-3 text-[clamp(2.8rem,8vw,6rem)] font-extrabold">{b.name}</h1>
-        <p className="mt-3 text-lg text-ink-soft">{[b.address, b.neighborhood].filter(Boolean).join(' · ')}</p>
         <BuildingFlyover building={b} rating={shownRating ?? null} />
         <dl className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-4">
           <div className="card p-4">
@@ -450,5 +449,6 @@ export default function BuildingPage() {
         </aside>
       </div>
     </div>
+    </>
   )
 }

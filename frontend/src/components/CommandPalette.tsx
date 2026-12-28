@@ -186,7 +186,7 @@ export function CommandPalette() {
             role="dialog"
             aria-modal="true"
             aria-label="Search HOMIE"
-            className="palette w-full max-w-2xl overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_40px_120px_-20px_rgba(153,0,0,0.55)]"
+            className="palette w-full max-w-2xl overflow-hidden rounded-[4px] border border-line bg-surface shadow-[0_40px_120px_-20px_rgba(153,0,0,0.55)]"
             initial={{ opacity: 0, scale: 0.94, y: -12, filter: 'blur(10px)' }}
             animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
             exit={{ opacity: 0, scale: 0.97, y: -6, filter: 'blur(6px)' }}
@@ -243,12 +243,12 @@ export function CommandPalette() {
                       data-index={i}
                       onMouseMove={() => !on && setActive(i)}
                       onClick={() => pick(item)}
-                      className="relative flex cursor-pointer items-center gap-3 rounded-2xl px-3 py-3"
+                      className="relative flex cursor-pointer items-center gap-3 rounded-[4px] px-3 py-3"
                     >
                       {on && (
                         <motion.span
                           layoutId="palette-active"
-                          className="absolute inset-0 -z-0 rounded-2xl bg-surface-2"
+                          className="absolute inset-0 -z-0 rounded-[4px] bg-surface-2"
                           transition={{ type: 'spring', stiffness: 600, damping: 42 }}
                           aria-hidden
                         />
@@ -256,7 +256,7 @@ export function CommandPalette() {
                       {on && (
                         <motion.span
                           layoutId="palette-bar"
-                          className="absolute top-3 bottom-3 left-0 w-1 rounded-full bg-gold"
+                          className="absolute top-3 bottom-3 left-0 w-1 rounded-[3px] bg-gold"
                           transition={{ type: 'spring', stiffness: 600, damping: 42 }}
                           aria-hidden
                         />

@@ -62,12 +62,12 @@ function Choice<T extends string>({
               role="radio"
               aria-checked={on}
               onClick={() => onChange(on ? null : o.value)}
-              className={`relative rounded-2xl border px-2.5 py-2.5 text-left transition-colors ${on ? 'border-gold text-ink' : 'border-line text-ink-soft hover:border-ink-soft'}`}
+              className={`relative rounded-[4px] border px-2.5 py-2.5 text-left transition-colors ${on ? 'border-gold text-ink' : 'border-line text-ink-soft hover:border-ink-soft'}`}
             >
               {on && (
                 <motion.span
                   layoutId={`${group}-on`}
-                  className="absolute inset-0 -z-0 rounded-2xl bg-gradient-to-br from-cardinal/35 to-gold/15"
+                  className="absolute inset-0 -z-0 rounded-[4px] bg-gradient-to-br from-cardinal/35 to-gold/15"
                   transition={{ type: 'spring', stiffness: 500, damping: 38 }}
                   aria-hidden
                 />
@@ -120,13 +120,13 @@ export function PersonalityFields({
                 className="group relative h-9 flex-1"
               >
                 <span
-                  className={`absolute inset-x-0 top-1/2 h-2.5 -translate-y-1/2 rounded-full transition-colors duration-300 ${filled ? 'bg-gradient-to-r from-cardinal to-gold' : 'bg-surface-2 group-hover:bg-line'}`}
+                  className={`absolute inset-x-0 top-1/2 h-2.5 -translate-y-1/2 rounded-[3px] transition-colors duration-300 ${filled ? 'bg-gradient-to-r from-cardinal to-gold' : 'bg-surface-2 group-hover:bg-line'}`}
                   style={{ opacity: filled ? 0.55 + level * 0.09 : 1 }}
                 />
                 {on && (
                   <motion.span
                     layoutId={`${energyId}-thumb`}
-                    className="absolute top-1/2 right-0 size-5 -translate-y-1/2 translate-x-1/2 rounded-full border-[3px] border-bg bg-gold shadow-[0_0_0_3px_rgba(255,204,0,0.35)]"
+                    className="absolute top-1/2 right-0 size-5 -translate-y-1/2 translate-x-1/2 rounded-[3px] border-[3px] border-bg bg-gold shadow-[0_0_0_3px_rgba(255,204,0,0.35)]"
                     transition={{ type: 'spring', stiffness: 520, damping: 34 }}
                   />
                 )}
@@ -257,7 +257,7 @@ export function RoommatesPanel({
   ]
   const [good, talk] = splitFit(fit)
   return (
-    <section className={compact ? 'rounded-2xl border border-line bg-surface-2/60 p-3.5' : 'card p-5'}>
+    <section className={compact ? 'rounded-[4px] border border-line bg-surface-2/60 p-3.5' : 'card p-5'}>
       <h3 className={`flex items-center gap-2 font-bold ${compact ? 'text-[11px] tracking-[0.18em] text-accent uppercase' : 'font-display text-lg'}`}>
         <svg viewBox="0 0 24 24" className={compact ? 'size-3.5' : 'size-5'} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
           <circle cx="9" cy="8" r="3.2" />

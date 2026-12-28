@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useCallback, useState } from 'react'
-import { Empty, ErrorNote, FairPriceBadge, VerifiedBadge } from '@/components/Bits'
+import { Empty, ErrorNote, FairPriceBadge, PageHeader, VerifiedBadge } from '@/components/Bits'
 import { ListingPhoto } from '@/components/ListingCard'
 import { RoommatesPanel } from '@/components/Personality'
 import { ScoreRing } from '@/components/Match'
@@ -38,7 +38,7 @@ function ListingFace({ item }: { item: FeedItem }) {
   const { listing, match } = item
   return (
     <div className="flex h-full flex-col">
-      <div className="relative h-[52%] shrink-0">
+      <div className="arch relative m-2.5 mb-0 h-[50%] shrink-0 overflow-hidden border border-line">
         <ListingPhoto listing={listing} className="size-full" />
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-5 pt-16 text-white">
           <span className="flex flex-wrap gap-2">
@@ -91,9 +91,11 @@ const LIFE_CHIPS = (c: RoommateCard) =>
 function RoommateFace({ card }: { card: RoommateCard }) {
   return (
     <div className="flex h-full flex-col">
-      <div className="relative grid h-[38%] shrink-0 place-items-center bg-gradient-to-br from-cardinal via-[#5c0000] to-[#b38f00]">
-        <span className="display text-8xl font-extrabold text-gold/90" aria-hidden>
+      <div className="brick brick-lg relative m-2.5 mb-0 grid h-[36%] shrink-0 place-items-center overflow-hidden border border-line">
+        <span className="lintel grid size-28 place-items-center border-x" aria-hidden>
+          <span className="inscription carved text-6xl tracking-normal">
           {card.user.display_name[0]}
+          </span>
         </span>
       </div>
       <div className="flex flex-1 gap-4 p-5">
@@ -154,13 +156,12 @@ export default function Discover() {
   const active = tab === 'listings' ? feed : mates
 
   return (
-    <div className="shell py-10">
+    <>
+    <PageHeader title="Right to save. Left to pass." />
+    <div className="shell py-8">
       <MatchMoment card={matched} me={user?.full_name || 'You'} onClose={closeMatch} />
       <div className="flex flex-col items-center gap-5">
-        <h1 className="display text-center text-[clamp(2.4rem,6vw,4rem)] font-extrabold">
-          Right to <span className="hl">save.</span> Left to pass.
-        </h1>
-        <div role="tablist" className="flex rounded-full border border-line bg-surface p-1">
+        <div role="tablist" className="flex rounded-[3px] border border-line bg-surface p-1">
           {(['listings', 'roommates'] as Tab[]).map((t) => (
             <button
               key={t}
@@ -168,7 +169,7 @@ export default function Discover() {
               role="tab"
               aria-selected={tab === t}
               onClick={() => setTab(t)}
-              className={`rounded-full px-5 py-2 text-sm font-bold capitalize transition-colors ${
+              className={`rounded-[3px] px-5 py-2 text-sm font-bold capitalize transition-colors ${
                 tab === t ? 'bg-gold text-[#1d0808]' : 'text-ink-soft hover:text-ink'
               }`}
             >
@@ -217,5 +218,6 @@ export default function Discover() {
         ) : null}
       </div>
     </div>
+    </>
   )
 }

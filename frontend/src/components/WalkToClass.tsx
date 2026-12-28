@@ -162,9 +162,9 @@ export function WalkToClass({ lat, lng, title }: { lat: number; lng: number; tit
               role="radio"
               aria-checked={on}
               onClick={() => pick(p.id)}
-              className={`relative rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors ${on ? 'border-gold text-[#1d0808]' : 'border-line text-ink-soft hover:text-ink'}`}
+              className={`relative rounded-[3px] border px-3.5 py-1.5 text-sm font-semibold transition-colors ${on ? 'border-gold text-[#1d0808]' : 'border-line text-ink-soft hover:text-ink'}`}
             >
-              {on && <motion.span layoutId="walk-place" className="absolute inset-0 -z-0 rounded-full bg-gold" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
+              {on && <motion.span layoutId="walk-place" className="absolute inset-0 -z-0 rounded-[3px] bg-gold" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
               <span className="relative">{p.name}</span>
             </button>
           )
@@ -172,7 +172,7 @@ export function WalkToClass({ lat, lng, title }: { lat: number; lng: number; tit
       </div>
       <div
         ref={el}
-        className="relative z-0 mt-4 h-80 overflow-hidden rounded-3xl border border-line"
+        className="relative z-0 mt-4 h-80 overflow-hidden rounded-[4px] border border-line"
         role="img"
         aria-label={`Map of the walk from ${title} to ${dest.name}, about ${r.minutes} minutes`}
       />

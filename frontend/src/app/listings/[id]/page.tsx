@@ -6,6 +6,7 @@ import { useState, ViewTransition } from 'react'
 import { BenchmarkPanel, Empty, FairPriceBadge, FairPricePanel, ErrorNote, RiskPanel, VerifiedBadge } from '@/components/Bits'
 import { ListingPhoto } from '@/components/ListingCard'
 import { WalkToClass } from '@/components/WalkToClass'
+import { Icon } from '@/components/Icon'
 import { RoommatesPanel } from '@/components/Personality'
 import { RoommateNotes } from '@/components/RoommateNotes'
 import { FactorBars, ScoreRing } from '@/components/Match'
@@ -18,13 +19,15 @@ import { peekListing, photoName } from '@/lib/peek'
 /** The hero photo. Shares a view transition name with the listing's card, so it morphs in. */
 function HeroPhoto({ listing, photo = 0, children }: { listing: Pick<Listing, 'id' | 'photos' | 'title'>; photo?: number; children?: React.ReactNode }) {
   return (
-    <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-line">
-      <ViewTransition name={photoName(listing.id)} share="morph" default="none">
-        <div className="size-full">
-          <ListingPhoto listing={{ ...listing, photos: listing.photos.slice(photo) }} className="size-full" />
-        </div>
-      </ViewTransition>
-      {children}
+    <div className="lintel segmental border-x p-2.5">
+      <div className="segmental relative aspect-[16/10] overflow-hidden border border-[var(--lintel-edge)] bg-surface-2">
+        <ViewTransition name={photoName(listing.id)} share="morph" default="none">
+          <div className="size-full">
+            <ListingPhoto listing={{ ...listing, photos: listing.photos.slice(photo) }} className="size-full" />
+          </div>
+        </ViewTransition>
+        {children}
+      </div>
     </div>
   )
 }
@@ -135,7 +138,7 @@ export default function ListingPage() {
     <div className="shell grid gap-8 py-10 lg:grid-cols-[1.5fr_1fr]">
       <div className="min-w-0">
         <HeroPhoto listing={listing} photo={photo}>
-          <span className="absolute top-4 left-4 flex gap-2">
+          <span className="absolute bottom-4 left-4 flex gap-2">
             <span className="chip border-transparent bg-black/60 text-white backdrop-blur">
               {TYPE_LABEL[listing.listing_type]}
             </span>
@@ -152,7 +155,7 @@ export default function ListingPage() {
                 onClick={() => setPhoto(i)}
                 aria-label={`Photo ${i + 1}`}
                 aria-pressed={photo === i}
-                className={`size-20 shrink-0 overflow-hidden rounded-xl border-2 ${photo === i ? 'border-gold' : 'border-transparent opacity-70'}`}
+                className={`size-20 shrink-0 overflow-hidden rounded-[3px] border-2 ${photo === i ? 'border-gold' : 'border-transparent opacity-70'}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={src} alt="" className="size-full object-cover" />
@@ -161,7 +164,9 @@ export default function ListingPage() {
           </div>
         )}
 
-        <h1 className="display mt-7 text-[clamp(2.2rem,5vw,3.75rem)] font-extrabold">{listing.title}</h1>
+        {/* Everything read about the place sits on one dressed stone slab, never on the brick. */}
+        <div className="card mt-6 p-6 sm:p-8">
+        <h1 className="display text-[clamp(2.2rem,5vw,3.75rem)]">{listing.title}</h1>
         <p className="mt-3 text-lg text-ink-soft">
           {[listing.neighborhood, dateRange(listing.available_from, listing.available_to)].filter(Boolean).join(' · ')}
         </p>
@@ -176,7 +181,7 @@ export default function ListingPage() {
         )}
         {listing.apartment_id && (
           <Link href={`/buildings/${listing.apartment_id}`} className="mt-3 inline-flex items-center gap-2 font-bold text-accent">
-            Read resident reviews of this building →
+            Read resident reviews of this building <Icon name="arrow" />
           </Link>
         )}
 
@@ -188,6 +193,7 @@ export default function ListingPage() {
             {chips.map((c) => <span key={c} className="chip">{c}</span>)}
           </div>
         )}
+        </div>
 
         {listing.household && (
           <div className="mt-10">
@@ -229,7 +235,7 @@ export default function ListingPage() {
             <Link href={`/people/${listing.owner.id}`} className="font-bold underline decoration-line underline-offset-4 hover:decoration-accent">
               {listing.owner.display_name}
             </Link>
-            {listing.owner.is_usc_verified && <VerifiedBadge />}
+            {listing.owner.is_usc_verified && !listing.is_demo && <VerifiedBadge />}
           </div>
 
           <div className="mt-5 grid gap-3">

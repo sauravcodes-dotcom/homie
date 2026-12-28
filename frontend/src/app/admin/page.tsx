@@ -47,7 +47,7 @@ export default function Admin() {
 
   return (
     <>
-      <PageHeader eyebrow="Admin" title="Residency checks">
+      <PageHeader title="Residency checks">
         Confirm the document shows the student&apos;s name and the building&apos;s address. Documents are
         deleted as soon as you decide.
       </PageHeader>

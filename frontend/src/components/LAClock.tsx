@@ -27,13 +27,13 @@ export function LAClock({ delay = 0 }: { delay?: number }) {
   if (!now) return null
   return (
     <motion.span
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ y: 8 }}
+      animate={{ y: 0 }}
       transition={{ duration: 0.6, delay }}
-      className="chip w-fit gap-2 border-line bg-bg/40 backdrop-blur"
+      className="inline-flex w-fit items-center gap-2 rounded-[3px] border border-[#f6e3cf]/25 bg-black/25 px-2.5 py-1 text-[12px] font-semibold text-[#f6e3cf]/90"
       title="The city behind this text is lit for the current time in Los Angeles"
     >
-      <span className="size-2 rounded-full shadow-[0_0_10px_currentColor]" style={{ background: DOT[now.phase], color: DOT[now.phase] }} aria-hidden />
+      <span className="size-2 rounded-[1px]" style={{ background: DOT[now.phase], color: DOT[now.phase] }} aria-hidden />
       {now.label} in LA · {PHASE_LABEL[now.phase]}
     </motion.span>
   )

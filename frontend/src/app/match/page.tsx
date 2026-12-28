@@ -91,7 +91,7 @@ export default function MatchPage() {
 
   return (
     <>
-      <PageHeader eyebrow="No account needed" title="Find my match">
+      <PageHeader title="Find my match">
         Describe what you need in plain English. HOMIE's AI reads it, scores every open listing
         on rent, dates, location, how you live and who the roommates are, then explains its top picks.
       </PageHeader>

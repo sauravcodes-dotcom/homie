@@ -197,7 +197,7 @@ function Form() {
 
   return (
     <>
-      <PageHeader eyebrow={editId ? 'Edit' : 'New listing'} title={editId ? 'Edit your listing' : 'Post your place'}>
+      <PageHeader title={editId ? 'Edit your listing' : 'Post your place'}>
         Rough notes are enough. HOMIE can turn them into a listing, and checks it for red flags
         before anyone sees it.
       </PageHeader>
@@ -377,10 +377,10 @@ function Form() {
             {form.photos.length > 0 && (
               <ul className="mt-4 grid grid-cols-3 gap-2">
                 {form.photos.map((src, i) => (
-                  <li key={src} className="relative aspect-square overflow-hidden rounded-xl">
+                  <li key={src} className="relative aspect-square overflow-hidden rounded-[3px]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={src} alt={`Photo ${i + 1}`} className="size-full object-cover" />
-                    <button type="button" aria-label={`Remove photo ${i + 1}`} className="absolute top-1 right-1 grid size-6 place-items-center rounded-full bg-black/70 text-sm text-white" onClick={() => set('photos', form.photos.filter((p) => p !== src))}>
+                    <button type="button" aria-label={`Remove photo ${i + 1}`} className="absolute top-1 right-1 grid size-6 place-items-center rounded-[3px] bg-black/70 text-sm text-white" onClick={() => set('photos', form.photos.filter((p) => p !== src))}>
                       ×
                     </button>
                   </li>

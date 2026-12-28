@@ -113,7 +113,7 @@ export default function PersonPage() {
   return (
     <div className="shell grid max-w-4xl gap-8 py-12">
       <header className="card flex flex-wrap items-center gap-6 p-7">
-        <span className="display grid size-24 place-items-center rounded-full bg-gradient-to-br from-cardinal to-[#4d0000] text-5xl font-extrabold text-gold" aria-hidden>
+        <span className="display grid size-24 place-items-center rounded-[3px] bg-gradient-to-br from-cardinal to-[#4d0000] text-5xl font-extrabold text-gold" aria-hidden>
           {data.user.display_name[0]}
         </span>
         <div className="min-w-0 flex-1">
@@ -141,8 +141,8 @@ export default function PersonPage() {
                 <span className="font-semibold">{titleCase(t)}</span>
                 <span className="tabular-nums text-ink-soft">{data.trait_averages[t].toFixed(1)} / 5</span>
               </div>
-              <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-surface-2">
-                <div className="h-full rounded-full bg-gold" style={{ width: `${(data.trait_averages[t] / 5) * 100}%` }} />
+              <div className="mt-1.5 h-2 overflow-hidden rounded-[3px] bg-surface-2">
+                <div className="h-full rounded-[3px] bg-gold" style={{ width: `${(data.trait_averages[t] / 5) * 100}%` }} />
               </div>
             </div>
           ))}

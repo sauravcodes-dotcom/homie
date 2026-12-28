@@ -13,6 +13,16 @@ function LoginForm() {
   const next = param && param.startsWith('/') && !param.startsWith('//') ? param : '/discover'
   const [step, setStep] = useState<'email' | 'code'>('email')
   const [email, setEmail] = useState('')
+  // Prefilled from the home page's sign-in arch, which leaves the address in session storage.
+  useEffect(() => {
+    try {
+      const e = sessionStorage.getItem('homie-login-email')
+      sessionStorage.removeItem('homie-login-email')
+      if (e && /^[^\s@]{1,64}@[^\s@]{1,120}$/.test(e)) setEmail(e)
+    } catch {
+      /* storage blocked */
+    }
+  }, [])
   const [code, setCode] = useState('')
   const [demoCode, setDemoCode] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -77,13 +87,11 @@ function LoginForm() {
 
   if (step === 'code') {
     return (
-      <form onSubmit={verify} className="card grid gap-5 p-8">
+      <form onSubmit={verify} className="grid gap-5 px-7 pb-8 sm:px-9">
         <div>
-          <h1 className="display text-5xl font-extrabold">
-            Enter your <span className="hl">code.</span>
-          </h1>
+          <h1 className="display text-center text-[2.6rem]">Enter your code.</h1>
           {demoCode ? (
-            <div className="mt-4 rounded-2xl border border-dashed border-line bg-surface-2 p-4 text-sm leading-relaxed">
+            <div className="mt-4 rounded-[4px] border border-dashed border-line bg-surface-2 p-4 text-sm leading-relaxed">
               <p className="font-semibold">Demo mode: email delivery is not set up yet.</p>
               <p className="mt-1 text-ink-soft">
                 Your code for {email} is{' '}
@@ -144,11 +152,9 @@ function LoginForm() {
   }
 
   return (
-    <form onSubmit={sendCode} className="card grid gap-5 p-8" noValidate>
+    <form onSubmit={sendCode} className="grid gap-5 px-7 pb-8 sm:px-9" noValidate>
       <div>
-        <h1 className="display text-5xl font-extrabold">
-          Trojans <span className="hl">only.</span>
-        </h1>
+        <h1 className="display text-center text-[2.6rem]">Trojans only.</h1>
         <p className="mt-3 text-ink-soft">
           HOMIE is only for USC students. Enter your @usc.edu email and we will send a 6-digit code.
           No password.
@@ -179,11 +185,21 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="shell grid min-h-[70dvh] place-items-center py-16">
-      <div className="w-full max-w-md">
-        <Suspense>
-          <LoginForm />
-        </Suspense>
+    <div className="brick brick-lg -mb-24">
+      <div className="shell grid min-h-[78dvh] place-items-center py-14">
+        {/* A doorway in the wall: only Trojans past this point. */}
+        <div className="lintel arch relative w-full max-w-md border-x p-3">
+          <span
+            className="lintel absolute top-0 left-1/2 z-10 h-11 w-12 -translate-x-1/2 -translate-y-1 border-x"
+            style={{ clipPath: 'polygon(0 0, 100% 0, 82% 100%, 18% 100%)' }}
+            aria-hidden
+          />
+          <div className="arch overflow-hidden bg-surface pt-24 text-ink shadow-[inset_0_18px_40px_-16px_rgba(0,0,0,0.6)]">
+            <Suspense>
+              <LoginForm />
+            </Suspense>
+          </div>
+        </div>
       </div>
     </div>
   )

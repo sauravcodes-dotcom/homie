@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { laPhase } from '@/lib/la'
+import { Icon } from './Icon'
 
 type Choice = 'dark' | 'light' | 'la'
 const NEXT: Record<Choice, Choice> = { dark: 'light', light: 'la', la: 'dark' }
@@ -60,40 +61,21 @@ export function ThemeToggle() {
       onClick={cycle}
       aria-label={`${LABEL[choice ?? 'dark']}. Switch to ${LABEL[NEXT[choice ?? 'dark']].toLowerCase()}`}
       title={LABEL[choice ?? 'dark']}
-      className="relative grid size-9 place-items-center overflow-hidden rounded-full border border-line text-ink-soft hover:border-accent hover:text-ink"
+      className="relative grid size-9 place-items-center overflow-hidden rounded-[3px] border border-[#f6e3cf]/25 text-[#f6e3cf]/85 hover:border-[#ffcc00]/70 hover:text-white"
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.svg
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
           key={choice ?? 'none'}
-          viewBox="0 0 24 24"
-          className="size-4"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          aria-hidden
-          initial={{ y: 14, rotate: -60, opacity: 0 }}
-          animate={{ y: 0, rotate: 0, opacity: 1 }}
-          exit={{ y: -14, rotate: 60, opacity: 0 }}
+          className="grid place-items-center"
+          initial={{ y: 14, rotate: -60 }}
+          animate={{ y: 0, rotate: 0 }}
+          exit={{ y: -14, rotate: 60 }}
           transition={{ duration: 0.25 }}
         >
-          {choice === 'light' ? (
-            <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" />
-          ) : choice === 'la' ? (
-            <>
-              {/* Sun setting over a horizon: follows LA daylight */}
-              <path d="M3 18h18M6 14a6 6 0 0 1 12 0" />
-              <path d="M12 4v2M4.9 7.1l1.4 1.4M19.1 7.1l-1.4 1.4" />
-            </>
-          ) : (
-            <>
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-            </>
-          )}
-        </motion.svg>
+          <Icon name={choice === 'light' ? 'moon' : choice === 'la' ? 'dusk' : 'sun'} />
+        </motion.span>
       </AnimatePresence>
-      {choice === 'la' && <span className="absolute right-1 bottom-1 size-1.5 rounded-full bg-gold" aria-hidden />}
+      {choice === 'la' && <span className="absolute right-1 bottom-1 size-1.5 rounded-[1px] bg-[#ffcc00]" aria-hidden />}
     </button>
   )
 }

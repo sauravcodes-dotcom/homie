@@ -130,7 +130,7 @@ export function MapView({
   return (
     <div
       ref={el}
-      className={`relative z-0 overflow-hidden rounded-3xl border border-line ${className}`}
+      className={`relative z-0 overflow-hidden rounded-[4px] border border-line ${className}`}
       role="application"
       aria-label={onPick ? 'Map. Click to set the location.' : 'Map of listings near USC'}
     />

@@ -126,14 +126,14 @@ function Card({
             <motion.div style={{ opacity: passGlow }} className="pointer-events-none absolute inset-0 bg-gradient-to-r from-cardinal/80 via-cardinal/10 to-transparent" aria-hidden />
             <motion.span
               style={{ opacity: saveOpacity, scale: saveScale }}
-              className="display pointer-events-none absolute top-7 left-6 flex -rotate-12 items-center gap-2 rounded-2xl border-4 border-gold bg-black/30 px-4 py-1.5 text-4xl font-extrabold text-gold shadow-[0_0_40px_rgba(255,204,0,0.5)] backdrop-blur-sm"
+              className="display pointer-events-none absolute top-7 left-6 flex -rotate-12 items-center gap-2 rounded-[4px] border-4 border-gold bg-black/30 px-4 py-1.5 text-4xl font-extrabold text-gold shadow-[0_0_40px_rgba(255,204,0,0.5)] backdrop-blur-sm"
               aria-hidden
             >
               ★ SAVE
             </motion.span>
             <motion.span
               style={{ opacity: passOpacity, scale: passScale }}
-              className="display pointer-events-none absolute top-7 right-6 flex rotate-12 items-center gap-2 rounded-2xl border-4 border-[#ff6b5e] bg-black/30 px-4 py-1.5 text-4xl font-extrabold text-[#ff6b5e] backdrop-blur-sm"
+              className="display pointer-events-none absolute top-7 right-6 flex rotate-12 items-center gap-2 rounded-[4px] border-4 border-[#ff6b5e] bg-black/30 px-4 py-1.5 text-4xl font-extrabold text-[#ff6b5e] backdrop-blur-sm"
               aria-hidden
             >
               ✕ PASS
@@ -244,7 +244,7 @@ export function SwipeDeck<T>({
             aria-label="Pass"
             whileHover={{ scale: 1.1, rotate: -8 }}
             whileTap={{ scale: 0.88 }}
-            className="grid size-16 place-items-center rounded-full border-2 border-line bg-surface text-bad hover:border-bad"
+            className="grid size-16 place-items-center rounded-[3px] border-2 border-line bg-surface text-bad hover:border-bad"
           >
             <svg viewBox="0 0 24 24" className="size-7" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden>
               <path d="M6 6l12 12M18 6 6 18" />
@@ -259,7 +259,7 @@ export function SwipeDeck<T>({
             aria-label="Save"
             whileHover={{ scale: 1.1, rotate: 8 }}
             whileTap={{ scale: 0.88 }}
-            className="grid size-16 place-items-center rounded-full bg-gold text-[#1d0808] shadow-[0_14px_40px_-10px_rgba(255,204,0,0.8)]"
+            className="grid size-16 place-items-center rounded-[3px] bg-gold text-[#1d0808] shadow-[0_14px_40px_-10px_rgba(255,204,0,0.8)]"
           >
             <svg viewBox="0 0 24 24" className="size-7" fill="currentColor" aria-hidden>
               <path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" />

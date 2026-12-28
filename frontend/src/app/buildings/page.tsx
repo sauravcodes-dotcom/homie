@@ -74,7 +74,7 @@ export default function Buildings() {
 
   return (
     <>
-      <PageHeader eyebrow="Resident reviews" title="Know the building before you sign.">
+      <PageHeader title="Know the building before you sign.">
         Residents review maintenance, pests, management, safety, noise, internet and what they
         really pay. Every summary shows how many reviews it rests on.
       </PageHeader>

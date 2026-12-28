@@ -14,7 +14,7 @@ export default function Matches() {
 
   return (
     <>
-      <PageHeader eyebrow="Ranked for you" title="Your matches">
+      <PageHeader title="Your matches">
         Every open listing, scored against your quiz answers. Best fit first.
       </PageHeader>
       <div className="shell pb-20">

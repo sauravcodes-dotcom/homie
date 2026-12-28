@@ -1,0 +1,861 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T04:36:29+00:00",
+  "title": "Design System: HOMIE",
+  "extensions": {
+    "colorMeta": {
+      "cardinal": {
+        "role": "primary",
+        "displayName": "USC Cardinal",
+        "canonical": "#990000",
+        "tonalRamp": [
+          "#200000",
+          "#4a0704",
+          "#781a13",
+          "#a92f24",
+          "#d15546",
+          "#eb8475",
+          "#ffb1a4",
+          "#ffded5"
+        ]
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Gold Leaf",
+        "canonical": "#ffcc00",
+        "tonalRamp": [
+          "#160800",
+          "#372000",
+          "#5c3b00",
+          "#845900",
+          "#a77b00",
+          "#c4a133",
+          "#e2c77c",
+          "#ffedbb"
+        ]
+      },
+      "cardinal-text": {
+        "role": "secondary",
+        "displayName": "Lamp-lit Cardinal Text",
+        "canonical": "#ff8a73",
+        "tonalRamp": [
+          "#1d0100",
+          "#451108",
+          "#702619",
+          "#9f3d2c",
+          "#c5604d",
+          "#e08b7a",
+          "#fab6a8",
+          "#ffe2d7"
+        ]
+      },
+      "cardinal-text-day": {
+        "role": "secondary",
+        "displayName": "Cardinal Text, Day",
+        "canonical": "#990000",
+        "tonalRamp": [
+          "#200000",
+          "#4a0704",
+          "#781a13",
+          "#a92f24",
+          "#d15546",
+          "#eb8475",
+          "#ffb1a4",
+          "#ffded5"
+        ]
+      },
+      "wall-night": {
+        "role": "neutral",
+        "displayName": "Night Wall",
+        "canonical": "#130c0a",
+        "tonalRamp": [
+          "#0d0a0a",
+          "#282423",
+          "#47403e",
+          "#685f5d",
+          "#89807d",
+          "#aba3a1",
+          "#cec8c6",
+          "#f2edec"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Dark Stone",
+        "canonical": "#1e1411",
+        "tonalRamp": [
+          "#0e0a09",
+          "#2a2322",
+          "#49403d",
+          "#6a5e5b",
+          "#8c7f7c",
+          "#ada29f",
+          "#cfc7c5",
+          "#f3edeb"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Deeper Stone",
+        "canonical": "#2a1c17",
+        "tonalRamp": [
+          "#0f0a08",
+          "#2b2320",
+          "#4b3f3b",
+          "#6d5d58",
+          "#8f7e78",
+          "#b0a29d",
+          "#d1c6c3",
+          "#f4edea"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Parchment Ink",
+        "canonical": "#f4e9d8",
+        "tonalRamp": [
+          "#0d0b07",
+          "#29241d",
+          "#474137",
+          "#686053",
+          "#8a8173",
+          "#aba498",
+          "#cec8bf",
+          "#f2eee7"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Weathered Ink",
+        "canonical": "#cdb6a0",
+        "tonalRamp": [
+          "#100a05",
+          "#2d2319",
+          "#4d3f31",
+          "#705d4b",
+          "#927e6c",
+          "#b2a292",
+          "#d4c7ba",
+          "#f6ede4"
+        ]
+      },
+      "limestone": {
+        "role": "neutral",
+        "displayName": "Limestone",
+        "canonical": "#b3a089",
+        "tonalRamp": [
+          "#0f0a05",
+          "#2c2319",
+          "#4c4031",
+          "#6e5e4b",
+          "#907f6b",
+          "#b1a392",
+          "#d2c7ba",
+          "#f5ede4"
+        ]
+      },
+      "limestone-edge": {
+        "role": "neutral",
+        "displayName": "Limestone Edge",
+        "canonical": "#8a7863",
+        "tonalRamp": [
+          "#0f0a05",
+          "#2c231a",
+          "#4c4032",
+          "#6e5e4c",
+          "#907f6c",
+          "#b0a392",
+          "#d2c7bb",
+          "#f5ede4"
+        ]
+      },
+      "carve-red": {
+        "role": "neutral",
+        "displayName": "Incised Red",
+        "canonical": "#4c140b",
+        "tonalRamp": [
+          "#170604",
+          "#391b16",
+          "#5f352c",
+          "#885045",
+          "#ac7165",
+          "#ca978c",
+          "#e7beb6",
+          "#ffe7e1"
+        ]
+      },
+      "on-stone": {
+        "role": "neutral",
+        "displayName": "Stone Ink",
+        "canonical": "#2a160e",
+        "tonalRamp": [
+          "#100907",
+          "#2e221d",
+          "#4f3e37",
+          "#725b53",
+          "#947c73",
+          "#b4a098",
+          "#d5c5bf",
+          "#f7ece7"
+        ]
+      },
+      "on-stone-soft": {
+        "role": "neutral",
+        "displayName": "Stone Ink Soft",
+        "canonical": "#523b2d",
+        "tonalRamp": [
+          "#100906",
+          "#2e221b",
+          "#4f3e34",
+          "#725c4e",
+          "#957d6f",
+          "#b5a095",
+          "#d6c6bc",
+          "#f7ece5"
+        ]
+      },
+      "mortar": {
+        "role": "neutral",
+        "displayName": "Mortar",
+        "canonical": "#3b2620",
+        "tonalRamp": [
+          "#100908",
+          "#2e221f",
+          "#4e3e39",
+          "#725b55",
+          "#947c76",
+          "#b4a09a",
+          "#d5c5c1",
+          "#f7ece8"
+        ]
+      },
+      "brick-clay": {
+        "role": "neutral",
+        "displayName": "Clay",
+        "canonical": "#8f2016",
+        "tonalRamp": [
+          "#1e0101",
+          "#45100a",
+          "#71251c",
+          "#a03c30",
+          "#c65f50",
+          "#e18a7c",
+          "#fbb5aa",
+          "#ffe1d9"
+        ]
+      },
+      "brick-dark": {
+        "role": "neutral",
+        "displayName": "Dark Clay",
+        "canonical": "#761812",
+        "tonalRamp": [
+          "#1c0302",
+          "#42140f",
+          "#6c2a23",
+          "#994339",
+          "#bf6459",
+          "#da8e83",
+          "#f5b8af",
+          "#ffe3dc"
+        ]
+      },
+      "brick-cream": {
+        "role": "neutral",
+        "displayName": "Cream on Brick",
+        "canonical": "#f6e3cf",
+        "tonalRamp": [
+          "#0f0a06",
+          "#2b231b",
+          "#4b4034",
+          "#6d5e4f",
+          "#8f7f6f",
+          "#b0a395",
+          "#d2c7bc",
+          "#f4ede5"
+        ]
+      },
+      "plaque-ink": {
+        "role": "neutral",
+        "displayName": "Plaque Ink",
+        "canonical": "#2a1205",
+        "tonalRamp": [
+          "#110905",
+          "#30211a",
+          "#513d32",
+          "#765a4c",
+          "#987b6d",
+          "#b89f93",
+          "#d8c5bb",
+          "#f9ebe4"
+        ]
+      },
+      "ok": {
+        "role": "neutral",
+        "displayName": "Status OK (gold leaf)",
+        "canonical": "#f2c94c",
+        "tonalRamp": [
+          "#140900",
+          "#342200",
+          "#583d00",
+          "#7e5c00",
+          "#a17d00",
+          "#bfa250",
+          "#ddc88b",
+          "#fdeec5"
+        ]
+      },
+      "warn": {
+        "role": "neutral",
+        "displayName": "Status Warn",
+        "canonical": "#f2b552",
+        "tonalRamp": [
+          "#170700",
+          "#391e00",
+          "#5f3900",
+          "#875500",
+          "#ab7711",
+          "#c89d5a",
+          "#e5c392",
+          "#ffebc9"
+        ]
+      },
+      "bad": {
+        "role": "neutral",
+        "displayName": "Status Bad",
+        "canonical": "#ff8a73",
+        "tonalRamp": [
+          "#1d0100",
+          "#451108",
+          "#702619",
+          "#9f3d2c",
+          "#c5604d",
+          "#e08b7a",
+          "#fab6a8",
+          "#ffe2d7"
+        ]
+      },
+      "ashlar-day": {
+        "role": "neutral",
+        "displayName": "Ashlar",
+        "canonical": "#e4ddd1",
+        "tonalRamp": [
+          "#0d0b08",
+          "#282520",
+          "#46413a",
+          "#666057",
+          "#878278",
+          "#a9a49c",
+          "#ccc9c2",
+          "#f1eee9"
+        ]
+      },
+      "surface-day": {
+        "role": "neutral",
+        "displayName": "Sunlit Limestone",
+        "canonical": "#f5f1ea",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262522",
+          "#44423e",
+          "#64615b",
+          "#85827c",
+          "#a7a5a0",
+          "#cbc9c5",
+          "#f0eeeb"
+        ]
+      },
+      "surface-2-day": {
+        "role": "neutral",
+        "displayName": "Sunlit Limestone, Deeper",
+        "canonical": "#ebe4d8",
+        "tonalRamp": [
+          "#0d0b08",
+          "#282520",
+          "#46413a",
+          "#666057",
+          "#878278",
+          "#a9a49c",
+          "#ccc9c2",
+          "#f1eee9"
+        ]
+      },
+      "ink-day": {
+        "role": "neutral",
+        "displayName": "Day Ink",
+        "canonical": "#20120d",
+        "tonalRamp": [
+          "#0f0a08",
+          "#2b2320",
+          "#4b3f3a",
+          "#6d5d57",
+          "#8f7e78",
+          "#b0a19c",
+          "#d2c6c2",
+          "#f5ecea"
+        ]
+      },
+      "ink-soft-day": {
+        "role": "neutral",
+        "displayName": "Day Ink Soft",
+        "canonical": "#5c4a3f",
+        "tonalRamp": [
+          "#0f0a07",
+          "#2c231d",
+          "#4c3f37",
+          "#6e5d53",
+          "#907e73",
+          "#b1a298",
+          "#d3c6bf",
+          "#f5ede7"
+        ]
+      },
+      "limestone-day": {
+        "role": "neutral",
+        "displayName": "Day Limestone",
+        "canonical": "#dcd2c1",
+        "tonalRamp": [
+          "#0d0b07",
+          "#29241d",
+          "#474137",
+          "#686053",
+          "#8a8173",
+          "#aba498",
+          "#cec8bf",
+          "#f2eee7"
+        ]
+      },
+      "limestone-edge-day": {
+        "role": "neutral",
+        "displayName": "Day Limestone Edge",
+        "canonical": "#c8bba6",
+        "tonalRamp": [
+          "#0e0b06",
+          "#2a241b",
+          "#494134",
+          "#6a604e",
+          "#8c816f",
+          "#ada495",
+          "#cfc8bc",
+          "#f3eee5"
+        ]
+      },
+      "carve-red-day": {
+        "role": "neutral",
+        "displayName": "Incised Red, Day",
+        "canonical": "#6b1d10",
+        "tonalRamp": [
+          "#1a0402",
+          "#3e1710",
+          "#672f25",
+          "#93483a",
+          "#b86a5b",
+          "#d49284",
+          "#efbbb0",
+          "#ffe5dd"
+        ]
+      },
+      "mortar-day": {
+        "role": "neutral",
+        "displayName": "Day Mortar",
+        "canonical": "#c3b19b",
+        "tonalRamp": [
+          "#0f0a05",
+          "#2b241a",
+          "#4b4032",
+          "#6d5f4c",
+          "#8f806d",
+          "#b0a393",
+          "#d2c7bb",
+          "#f4ede4"
+        ]
+      },
+      "ok-day": {
+        "role": "neutral",
+        "displayName": "Status OK, Day (gold leaf)",
+        "canonical": "#7a5a00",
+        "tonalRamp": [
+          "#130900",
+          "#322200",
+          "#543e07",
+          "#795c17",
+          "#9c7e3d",
+          "#bba26f",
+          "#dac7a0",
+          "#fbedd2"
+        ]
+      },
+      "warn-day": {
+        "role": "neutral",
+        "displayName": "Status Warn, Day",
+        "canonical": "#8a5400",
+        "tonalRamp": [
+          "#160700",
+          "#381e00",
+          "#5d3805",
+          "#865514",
+          "#aa763b",
+          "#c79c6e",
+          "#e4c29f",
+          "#ffead1"
+        ]
+      },
+      "bad-day": {
+        "role": "neutral",
+        "displayName": "Status Bad, Day",
+        "canonical": "#a3241a",
+        "tonalRamp": [
+          "#1f0000",
+          "#480b06",
+          "#751f17",
+          "#a53529",
+          "#cd594a",
+          "#e78678",
+          "#ffb3a6",
+          "#ffe0d6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles carved in the lintel; empty-state titles."
+      },
+      "inscription": {
+        "displayName": "Inscription",
+        "purpose": "The facade cornice; smaller cuts label doorways, cornerstone, footer columns."
+      },
+      "headline": {
+        "displayName": "Wall Heading",
+        "purpose": "Section headings set on the wall in carved capitals."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel titles inside slabs."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Rent on cards and wall bricks."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Working text."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Section intros, ink-soft."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels; buttons use the same weight at 0.93rem."
+      },
+      "chip": {
+        "displayName": "Chip",
+        "purpose": "Status and metadata tags."
+      }
+    },
+    "surfaces": [
+      {
+        "name": "wall-night",
+        "value": "var(--wall): lamp wash, 80% dark veil, 136x68 running-bond brick SVG on #130c0a",
+        "purpose": "Page ground at night: shaded brick."
+      },
+      {
+        "name": "wall-day",
+        "value": "var(--wall): 35% light veil over 320x120 limestone ashlar SVG on #e4ddd1",
+        "purpose": "Page ground by day: limestone ashlar."
+      },
+      {
+        "name": "brick",
+        "value": "96x48 running bond, six clay tones, 3px mortar; .brick-lg at 136x68; .brick-quiet adds a 55% dark veil for text",
+        "purpose": "Nav, page headers, facade, bands, footer."
+      },
+      {
+        "name": "tile-band",
+        "value": "18px band, 36x18 cardinal tile with gold and stone diamonds, 2px limestone-edge borders",
+        "purpose": "Divider between major sections and above the footer."
+      },
+      {
+        "name": "dentils",
+        "value": "12px; repeating limestone 18px / #4e130c 10px; 2px #3a0d08 base",
+        "purpose": "Under every lintel and cornice."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "slab-bevel",
+        "value": "inset 0 1px 0 rgba(255,236,205,0.09), inset 1px 0 0 rgba(255,236,205,0.05), inset 0 -2px 0 rgba(0,0,0,0.25)",
+        "purpose": "Carved edge on every card, stacked on the slab drop."
+      },
+      {
+        "name": "slab-night",
+        "value": "0 1px 0 rgba(255,236,205,0.05) inset, 0 14px 30px -22px rgba(0,0,0,0.9)",
+        "purpose": "Card drop at night (--slab-shadow)."
+      },
+      {
+        "name": "slab-day",
+        "value": "0 1px 0 rgba(255,255,255,0.8) inset, 0 12px 26px -20px rgba(60,30,15,0.45)",
+        "purpose": "Card drop by day (--slab-shadow)."
+      },
+      {
+        "name": "slab-lift",
+        "value": "var(--slab-shadow), 0 22px 40px -24px var(--glow)",
+        "purpose": "Interactive slab on hover, with a 3px lift."
+      },
+      {
+        "name": "lintel",
+        "value": "0 1px 0 rgba(255,255,255,0.05) inset, 0 10px 24px -14px rgba(0,0,0,0.6)",
+        "purpose": "Limestone bands."
+      },
+      {
+        "name": "plaque-gold",
+        "value": "inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -2px 0 rgba(130,86,0,0.35), 0 8px 18px -10px rgba(70,35,0,0.75)",
+        "purpose": "Gold plaque bevel and drop."
+      },
+      {
+        "name": "plaque-cardinal",
+        "value": "inset 0 1px 0 rgba(255,200,170,0.3), inset 0 -2px 0 rgba(40,0,0,0.35), 0 8px 18px -10px rgba(60,0,0,0.8)",
+        "purpose": "Cardinal plaque bevel and drop."
+      },
+      {
+        "name": "dentils",
+        "value": "0 8px 16px -10px rgba(0,0,0,0.6)",
+        "purpose": "Under the dentil row."
+      },
+      {
+        "name": "carve",
+        "value": "text-shadow: 0 1px 0 rgba(255,240,220,0.35), 0 -1px 0 rgba(40,12,6,0.25)",
+        "purpose": "Incised letter highlight on stone (night; day uses 0 1px 0 rgba(255,255,255,0.7), 0 -1px 0 rgba(60,20,10,0.18))."
+      },
+      {
+        "name": "gilt",
+        "value": "text-shadow: 0 1px 0 #4a0a05, 0 2px 8px rgba(30,6,3,0.45)",
+        "purpose": "Gold leaf lettering on brick."
+      },
+      {
+        "name": "wall-head-night",
+        "value": "text-shadow: 0 1px 0 #3a0804, 0 2px 10px rgba(0,0,0,0.5)",
+        "purpose": "Gold wall headings at night."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid #ffcc00; outline-offset: 3px",
+        "purpose": "Every focusable element."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Masonry drop-and-settle for every entrance."
+      },
+      {
+        "name": "page-lay",
+        "value": "translateY(-6px) to 0, 380ms, ease-settle",
+        "purpose": "Every route change; never starts hidden."
+      },
+      {
+        "name": "reveal",
+        "value": "translateY(-14px) to 0, 500ms, ease-settle, once at -8% margin",
+        "purpose": "Sections laid as they scroll in; position only."
+      },
+      {
+        "name": "lintel-drop",
+        "value": "translateY(-12px) to 0, 500ms, ease-settle",
+        "purpose": "Page header lintel set into place."
+      },
+      {
+        "name": "brick-relay",
+        "value": "translateY(-14px), opacity 0 to 1, 450ms, ease-settle, 50ms stagger; exit 10px down over 180ms; 320ms typing debounce",
+        "purpose": "Facade listing bricks re-laying as the search text changes."
+      },
+      {
+        "name": "lay-keyframe",
+        "value": "translateY(-10px), opacity 0, 420ms, ease-settle",
+        "purpose": "CSS .lay utility."
+      },
+      {
+        "name": "press",
+        "value": "translateY(1px) scale(0.985), 140ms cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Button press."
+      },
+      {
+        "name": "slab-lift",
+        "value": "translateY(-3px), 220ms cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Interactive slab hover."
+      },
+      {
+        "name": "nav-hide",
+        "value": "translateY(-100%), 320ms cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Nav hides on scroll down past 180px."
+      },
+      {
+        "name": "nav-sill",
+        "value": "spring stiffness 520, damping 40",
+        "purpose": "Active-link sill sliding between nav links."
+      },
+      {
+        "name": "door-swing",
+        "value": "rotateY(22deg) to rotateY(64deg), 500ms ease-settle",
+        "purpose": "Home doorway leaves swing open on hover/focus."
+      },
+      {
+        "name": "photo-morph",
+        "value": "view transition, 520ms cubic-bezier(0.2, 0.9, 0.2, 1)",
+        "purpose": "Listing card photo morphing into the detail hero."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition durations to 0.001s",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Gold Plaque Button",
+      "kind": "button",
+      "refersTo": "button-gold",
+      "description": "Primary action on a surface: a bevelled gold plaque.",
+      "html": "<button class=\"ds-btn ds-btn-gold\">Find my match <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"square\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn{display:inline-flex; align-items:center; gap:.5rem; border-radius:3px; padding:.72rem 1.2rem; font:650 .93rem/1.1 'Hanken Grotesk',system-ui,sans-serif; cursor:pointer; transition:transform .14s cubic-bezier(.2,.8,.2,1), background-color .18s ease, box-shadow .18s ease, border-color .18s ease;} .ds-btn-gold{background:linear-gradient(180deg,#ffd84a,#ffcc00 45%,#f0bb00); border:1px solid #b98d00; color:#2a1205; box-shadow:inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(130,86,0,.35), 0 8px 18px -10px rgba(70,35,0,.75);} .ds-btn-gold:hover{background:linear-gradient(180deg,#ffe066,#ffd21a 45%,#f6c200); box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 0 rgba(130,86,0,.35), 0 12px 24px -10px rgba(70,35,0,.8);} .ds-btn:active{transform:translateY(1px) scale(.985);} .ds-btn:focus-visible{outline:2px solid #ffcc00; outline-offset:3px;}"
+    },
+    {
+      "name": "Cardinal Plaque Button",
+      "kind": "button",
+      "refersTo": "button-cardinal",
+      "description": "Strong secondary action: a fired cardinal plaque.",
+      "html": "<button class=\"ds-btn-c\">Send message</button>",
+      "css": ".ds-btn-c{display:inline-flex; align-items:center; gap:.5rem; border-radius:3px; padding:.72rem 1.2rem; font:650 .93rem/1.1 'Hanken Grotesk',system-ui,sans-serif; cursor:pointer; transition:transform .14s cubic-bezier(.2,.8,.2,1), background-color .18s ease, box-shadow .18s ease, border-color .18s ease; background:linear-gradient(180deg,#a8150f,#990000 50%,#860000); border:1px solid #5e0000; color:#fff3e0; box-shadow:inset 0 1px 0 rgba(255,200,170,.3), inset 0 -2px 0 rgba(40,0,0,.35), 0 8px 18px -10px rgba(60,0,0,.8);} .ds-btn-c:hover{background:linear-gradient(180deg,#b81c14,#a70a05 50%,#900000);} .ds-btn-c:active{transform:translateY(1px) scale(.985);} .ds-btn-c:focus-visible{outline:2px solid #ffcc00; outline-offset:3px;}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet alternative beside a plaque.",
+      "html": "<button class=\"ds-btn-g\">Post a listing</button>",
+      "css": ".ds-btn-g{display:inline-flex; align-items:center; gap:.5rem; border-radius:3px; padding:.72rem 1.2rem; font:650 .93rem/1.1 'Hanken Grotesk',system-ui,sans-serif; cursor:pointer; transition:transform .14s cubic-bezier(.2,.8,.2,1), background-color .18s ease, box-shadow .18s ease, border-color .18s ease; border:1px solid var(--line, rgba(232,208,176,.14)); color:var(--ink,#f4e9d8); background:color-mix(in srgb, var(--surface,#1e1411) 70%, transparent);} .ds-btn-g:hover{border-color:color-mix(in srgb,#ffcc00 70%,transparent); background:var(--surface,#1e1411);} .ds-btn-g:active{transform:translateY(1px) scale(.985);} .ds-btn-g:focus-visible{outline:2px solid #ffcc00; outline-offset:3px;}"
+    },
+    {
+      "name": "Stone Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Text field recessed into stone.",
+      "html": "<label class=\"ds-label\">Budget<input class=\"ds-input\" placeholder=\"Under $1,400 a month\"></label>",
+      "css": ".ds-label{display:block; font:650 .82rem/1.4 'Hanken Grotesk',system-ui,sans-serif; color:var(--ink-soft,#cdb6a0);} .ds-input{display:block; margin-top:.35rem; width:100%; border-radius:3px; border:1px solid var(--line,rgba(232,208,176,.14)); background:var(--surface-2,#2a1c17); color:var(--ink,#f4e9d8); padding:.72rem .9rem; font:400 .95rem 'Hanken Grotesk',system-ui,sans-serif; box-shadow:inset 0 2px 4px rgba(0,0,0,.12);} .ds-input:focus{outline:none; border-color:color-mix(in srgb,#ffcc00 80%,transparent); box-shadow:inset 0 2px 4px rgba(0,0,0,.12), 0 0 0 3px color-mix(in srgb,#ffcc00 28%,transparent);}"
+    },
+    {
+      "name": "Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Status and metadata tags, square-cut. OK status is gold leaf, never green.",
+      "html": "<span class=\"ds-chip\">Sublease</span> <span class=\"ds-chip ds-chip-ok\">12% below typical</span> <span class=\"ds-chip ds-chip-bad\">Red flags</span>",
+      "css": ".ds-chip{display:inline-flex; align-items:center; gap:.35rem; border-radius:3px; padding:.26rem .6rem; font:650 .76rem/1.3 'Hanken Grotesk',system-ui,sans-serif; background:var(--surface-2,#2a1c17); color:var(--ink-soft,#cdb6a0); border:1px solid var(--line,rgba(232,208,176,.14));} .ds-chip-ok{background:color-mix(in srgb,var(--ok,#f2c94c) 14%,transparent); border-color:color-mix(in srgb,var(--ok,#f2c94c) 40%,transparent); color:var(--ok,#f2c94c);} .ds-chip-bad{background:color-mix(in srgb,var(--bad,#ff8a73) 14%,transparent); border-color:color-mix(in srgb,var(--bad,#ff8a73) 40%,transparent); color:var(--bad,#ff8a73);}"
+    },
+    {
+      "name": "Brick Nav",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Navigation set into the top course of shaded brick, on a limestone sill.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-logo\">Homie</span><nav><a class=\"ds-on\" href=\"#\">Discover</a><a href=\"#\">Match</a><a href=\"#\">Listings</a></nav></header><div class=\"ds-sill\"></div>",
+      "css": ".ds-nav{display:flex; align-items:center; justify-content:space-between; height:64px; padding:0 2rem; background-color:#4a2c24; background-image:linear-gradient(rgba(34,8,4,.55),rgba(34,8,4,.55)), linear-gradient(rgba(14,5,3,.42),rgba(14,5,3,.42)), url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Cg shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='45' height='21' fill='%238f2016'/%3E%3Crect x='48' y='0' width='45' height='21' fill='%23801b13'/%3E%3Crect x='-24' y='24' width='45' height='21' fill='%239b281c'/%3E%3Crect x='24' y='24' width='45' height='21' fill='%23872318'/%3E%3Crect x='72' y='24' width='45' height='21' fill='%23761812'/%3E%3C/g%3E%3C/svg%3E\"); background-size:auto,auto,96px 48px;} .ds-logo{font-family:'Marcellus SC',serif; text-transform:uppercase; letter-spacing:.2em; font-size:1.35rem; color:#ffcc00; text-shadow:0 1px 0 #4a0a05, 0 2px 8px rgba(30,6,3,.45);} .ds-nav nav{display:flex; gap:2px;} .ds-nav a{position:relative; padding:.5rem .75rem; font:600 .9rem 'Hanken Grotesk',system-ui,sans-serif; color:rgba(246,227,207,.85); text-decoration:none; transition:color .15s;} .ds-nav a:hover{color:#fff;} .ds-nav a:focus-visible{outline:2px solid #ffcc00; outline-offset:3px;} .ds-nav a.ds-on{color:#ffcc00;} .ds-nav a.ds-on::after{content:''; position:absolute; left:8px; right:8px; bottom:-3px; height:3px; background:#ffcc00; box-shadow:0 1px 0 #4a0a05;} .ds-sill{height:5px; background:#b3a089; border-bottom:1px solid #8a7863;}"
+    },
+    {
+      "name": "Stone Slab Card",
+      "kind": "card",
+      "refersTo": "card-slab",
+      "description": "Dressed stone slab with grain and a carved bevel: dark at night, limestone by day. Interactive slabs lift 3px.",
+      "html": "<article class=\"ds-card\"><h3 class=\"ds-card-t\">Fair price check</h3><p class=\"ds-card-b\">Median $1,320. The middle half ask $1,180 to $1,460.</p></article>",
+      "css": ".ds-card{background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.45 0 0 0 0 0.35 0 0 0 0.13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\"), var(--surface,#1e1411); color:var(--ink,#f4e9d8); border:1px solid var(--line,rgba(232,208,176,.14)); border-radius:2px; padding:20px; box-shadow:inset 0 1px 0 rgba(255,236,205,.09), inset 1px 0 0 rgba(255,236,205,.05), inset 0 -2px 0 rgba(0,0,0,.25), 0 1px 0 rgba(255,236,205,.05) inset, 0 14px 30px -22px rgba(0,0,0,.9); transition:transform .22s cubic-bezier(.2,.8,.2,1), border-color .22s ease, box-shadow .22s ease;} .ds-card:hover{transform:translateY(-3px); border-color:color-mix(in srgb,#ffcc00 45%, rgba(232,208,176,.14)); box-shadow:inset 0 1px 0 rgba(255,236,205,.09), inset 1px 0 0 rgba(255,236,205,.05), inset 0 -2px 0 rgba(0,0,0,.25), 0 1px 0 rgba(255,236,205,.05) inset, 0 14px 30px -22px rgba(0,0,0,.9), 0 22px 40px -24px rgba(0,0,0,.55);} .ds-card-t{margin:0; font:400 1.125rem/1.3 Marcellus,serif;} .ds-card-b{margin:.5rem 0 0; font:400 .875rem/1.5 'Hanken Grotesk',system-ui,sans-serif; color:var(--ink-soft,#cdb6a0);}"
+    },
+    {
+      "name": "Lintel Page Header",
+      "kind": "custom",
+      "refersTo": "lintel",
+      "description": "Page title carved into a limestone lintel set in brick, with dentils below.",
+      "html": "<div class=\"ds-wall\"><div class=\"ds-lintel\"><h1 class=\"ds-carved\">Buildings</h1><p class=\"ds-lsub\">Resident reviews of buildings near campus.</p></div></div><div class=\"ds-dentils\"></div>",
+      "css": ".ds-wall{padding:28px 32px; background-color:#4a2c24; background-image:radial-gradient(120% 80% at 50% -10%, rgba(255,176,64,.2), transparent 60%), linear-gradient(rgba(14,5,3,.42),rgba(14,5,3,.42)), url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Cg shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='45' height='21' fill='%238f2016'/%3E%3Crect x='48' y='0' width='45' height='21' fill='%23801b13'/%3E%3Crect x='-24' y='24' width='45' height='21' fill='%239b281c'/%3E%3Crect x='24' y='24' width='45' height='21' fill='%23872318'/%3E%3Crect x='72' y='24' width='45' height='21' fill='%23761812'/%3E%3C/g%3E%3C/svg%3E\"); background-size:auto,auto,136px 68px;} .ds-lintel{background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 26%,transparent 72%,rgba(40,20,10,.16)), #b3a089; color:#2a160e; border:1px solid #8a7863; padding:24px 32px; box-shadow:0 1px 0 rgba(255,255,255,.05) inset, 0 10px 24px -14px rgba(0,0,0,.6);} .ds-carved{margin:0; font:400 clamp(2.1rem,5.6vw,4.25rem)/1.04 Marcellus,serif; letter-spacing:.004em; color:#4c140b; text-shadow:0 1px 0 rgba(255,240,220,.35), 0 -1px 0 rgba(40,12,6,.25);} .ds-lsub{margin:.5rem 0 0; font:400 .98rem 'Hanken Grotesk',system-ui,sans-serif; color:#523b2d;} .ds-dentils{height:12px; background:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(30,8,4,.35)), repeating-linear-gradient(90deg,#b3a089 0 18px,#4e130c 18px 28px); border-bottom:2px solid #3a0d08;}"
+    },
+    {
+      "name": "Wall Brick Listing",
+      "kind": "custom",
+      "refersTo": "card-slab",
+      "description": "A listing laid as a brick on the home facade: gilt rent, a gold fit line once the search has text or a type, a tear-off walk strip. 13rem minimum width on desktop.",
+      "html": "<a class=\"ds-brick\" href=\"#\"><span class=\"ds-brick-top\"><span class=\"ds-gilt\">$1,250</span><span class=\"ds-brick-type\">Room</span></span><span class=\"ds-brick-fit\">$150 under budget · close walk</span><span class=\"ds-tab\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\"><path d=\"M13 4.5a1.5 1.5 0 1 0 0-.01M10 21l2-6 3 3v3M9 11l3-3 3 2 3 1M12 8l-1 5\"/></svg> 8 min walk</span></a>",
+      "css": ".ds-brick{display:block; min-width:13rem; max-width:16rem; overflow:hidden; border-radius:3px; border:1px solid #3a0c08; background:linear-gradient(180deg,#a8301f,#8c2015 55%,#76180f); text-decoration:none; box-shadow:inset 0 1px 0 rgba(255,190,150,.28), inset 0 -2px 0 rgba(40,6,2,.45), 0 10px 20px -12px rgba(0,0,0,.8); transition:transform .2s ease-out;} .ds-brick:hover,.ds-brick:focus-visible{transform:translateY(-2px);} .ds-brick:focus-visible{outline:2px solid #ffcc00; outline-offset:3px;} .ds-brick-top{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:10px 14px 0;} .ds-gilt{font:400 1.45rem/1 Marcellus,serif; color:#ffcc00; text-shadow:0 1px 0 #4a0a05, 0 2px 8px rgba(30,6,3,.45);} .ds-brick-type{font:600 11px 'Hanken Grotesk',sans-serif; color:rgba(255,217,196,.85);} .ds-brick-fit{display:block; padding:4px 14px 8px; font:600 12px 'Hanken Grotesk',sans-serif; color:#ffd36b;} .ds-tab{display:flex; align-items:center; gap:6px; border-top:1px dashed rgba(255,217,196,.3); background:#e8dccb; padding:4px 14px; font:700 11px 'Hanken Grotesk',sans-serif; color:#3a1208;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Campus Brick",
+    "overview": "**Creative North Star: \"Campus Brick\"**\n\nThe site is built the way the campus is built. The page ground is a masonry wall: shaded running-bond brick at night, pale limestone ashlar by day. Anything a student reads sits on dressed limestone or on stone slabs set into that wall, and anything carved (page titles, inscriptions, section headings) is cut into the stone in classical capitals. Brick carries the frame (nav, page headers, the home facade, bands between sections, the footer); stone carries the reading.\n\nNight is the default theme, because students browse late. Day follows the system setting, or LA daylight when the person picks the LA clock option. Between the two, the materials stay the same and the light changes: lamp-lit brick and dark stone at night, sunlit brick and Indiana limestone by day. Cardinal and gold are the binding brand colors; gold appears as leaf on brick and as polished plaques, cardinal as fired clay and glazed tile.\n\nMotion is masonry. Things are set down: a short drop that settles, staggered course by course. Nothing floats, drifts, blurs in or glows.",
+    "keyCharacteristics": [
+      "Running-bond brick drawn as crisp SVG geometry with tonal variance and visible mortar, never a photo texture.",
+      "Limestone lintels with incised capitals for page titles; dentil rows under every cornice.",
+      "Square-cut corners everywhere (2 to 3px) except true arches, which are always perfect semicircles.",
+      "Buttons are bevelled gold or cardinal plaques; cards are stone slabs with a hairline of mortar.",
+      "Glazed tile bands (cardinal, gold, stone diamonds) divide major sections.",
+      "Masonry motion: drop-and-settle with a long-tail ease, content visible by default."
+    ],
+    "rules": [
+      {
+        "name": "The Two Metals Rule",
+        "body": "Gold leaf is for lettering on brick (`.gilt`, the wordmark, doorway label, wall prices). Letters cut into limestone are deep red infill (`.carved`), in both themes. Gold leaf does not read on lit stone, so it is never put there.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plaque Rule",
+        "body": "Solid gold fills belong to plaques: the primary action on a surface, a selected pill, the match score. Gold as a page or section background is not used.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Weight Rule",
+        "body": "Marcellus and Marcellus SC have a single weight, 400. `font-synthesis: none` is set so the browser never fakes a bold; weight utilities on display text are ignored. Hierarchy in the stone comes from size, case and tracking.",
+        "section": "typography"
+      },
+      {
+        "name": "The Carved Capitals Rule",
+        "body": "Section headings on the wall are carved capitals (Marcellus SC, uppercase, 0.1em). Working sentences are never set in the carved face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lamp Light Rule",
+        "body": "Glow comes only from a light source in the world (the lamp wash on brick). Interface elements do not glow; hover and focus are shown by lift, border and the gold focus ring.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** set page titles in a limestone lintel with incised red capitals, followed by dentils.",
+      "**Do** use gold leaf (`#ffcc00` with a dark drop) for lettering on brick, and incised red for lettering on stone.",
+      "**Do** keep corners at 3px (plaques, fields, chips) or 2px (slabs), and use a true semicircular arch for photos and openings.",
+      "**Do** animate entrances as a short drop that settles (6 to 14px, cubic-bezier(0.16, 1, 0.3, 1), 0.38 to 0.5s), staggered left to right. Page and section reveals move position only, so content is visible before the animation runs; listing bricks may fade in with their drop.",
+      "**Do** divide major home sections with the glazed tile band, and open the footer with it.",
+      "**Do** set rent and scores in the display face, with tabular numerals for scores."
+    ],
+    "donts": [
+      "**Don't** put gold-leaf lettering on lit limestone; it does not read.",
+      "**Don't** set working text directly on unshaded brick; use the quiet (shaded) brick or put it on stone.",
+      "**Don't** apply font-weight to Marcellus; it has one weight.",
+      "**Don't** blur, scale up or float elements in, and never fade without a drop; masonry is set down, not conjured.",
+      "**Don't** make interface elements glow; light comes only from the lamp wash on brick.",
+      "**Don't** use pill or large-radius rounding on controls; the only curves are arches.",
+      "**Don't** use USC logos, seals or trademarked marks."
+    ]
+  }
+}

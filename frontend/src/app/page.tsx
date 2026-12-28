@@ -1,40 +1,21 @@
-import { Hero } from '@/components/Hero'
-import { DeviceTour } from '@/components/home/DeviceTour'
-import { FinalCta } from '@/components/home/FinalCta'
-import { HorizontalTypes } from '@/components/home/HorizontalTypes'
-import { LiveDemo } from '@/components/home/LiveDemo'
-import { WordReveal } from '@/components/home/WordReveal'
+import { Arcade } from '@/components/home/Arcade'
+import { Cornerstone } from '@/components/home/Cornerstone'
+import { Doorways } from '@/components/home/Doorways'
+import { Facade } from '@/components/home/Facade'
+import { Neighborhood } from '@/components/home/Neighborhood'
 
-const TICKER = ['Subleases', 'Lease takeovers', 'Rooms', 'Roommates', 'Building reviews', 'Trojans housing Trojans']
-
-/* A straight scroll, top to bottom, with nothing pinned or held: the promise (Hero), the problem
-   and the turn (WordReveal), the product working (LiveDemo), what else it does (DeviceTour), the
-   ways in (HorizontalTypes), and the close (FinalCta). Sections animate in once as they arrive. */
+/* The home page is one building: the facade with its doorway search, an arcade of three
+   windows that prove what is true inside, the neighborhood out the window, four doorways in,
+   and a cornerstone to close. */
 export default function Home() {
   return (
     <>
-      <Hero />
-
-      <div className="overflow-hidden border-y border-line bg-cardinal py-4 text-gold" aria-hidden>
-        <div className="marquee-track">
-          {[0, 1].map((copy) => (
-            <div key={copy} className="flex shrink-0 items-center">
-              {TICKER.map((t) => (
-                <span key={t} className="display flex items-center px-6 text-3xl font-extrabold uppercase">
-                  {t}
-                  <span className="pl-12 text-xl">✦</span>
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <WordReveal />
-      <LiveDemo />
-      <DeviceTour />
-      <HorizontalTypes />
-      <FinalCta />
+      <Facade />
+      <Arcade />
+      <div className="tile-band" aria-hidden />
+      <Neighborhood />
+      <Doorways />
+      <Cornerstone />
     </>
   )
 }

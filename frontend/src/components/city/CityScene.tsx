@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { laPhase, SKY } from '@/lib/la'
+import { Icon, type IconName } from '../Icon'
 import { PIN_COLOR, type CityFocus, type CityPin } from './shared'
 
 /* A stylised 3D model of the blocks around USC, drawn to scale from real coordinates.
@@ -494,14 +495,14 @@ export default function CityScene({
 
   if (failed) {
     return (
-      <div className={`grid place-items-center rounded-3xl border border-line bg-surface-2 p-6 text-center text-sm text-ink-soft ${className}`}>
+      <div className={`grid place-items-center rounded-[4px] border border-line bg-surface-2 p-6 text-center text-sm text-ink-soft ${className}`}>
         3D needs WebGL, which this browser has turned off. The flat map still works.
       </div>
     )
   }
 
   return (
-    <div ref={hostRef} className={`city-scene relative overflow-hidden rounded-3xl border border-line ${className}`} role="img" aria-label={label}>
+    <div ref={hostRef} className={`city-scene relative overflow-hidden rounded-[4px] border border-line ${className}`} role="img" aria-label={label}>
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,color-mix(in_srgb,var(--cardinal)_22%,transparent),transparent_70%)]" aria-hidden />
       <canvas ref={canvasRef} className="absolute inset-0 size-full touch-none" />
       <div ref={overlayRef} className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden />
@@ -511,23 +512,23 @@ export default function CityScene({
       </div>
       <div className="absolute right-3 bottom-3 flex flex-col gap-1.5">
         {[
-          ['+', 'Zoom in', () => api.current?.zoom(0.75)],
-          ['−', 'Zoom out', () => api.current?.zoom(1.33)],
-          ['⟲', 'Reset view', () => api.current?.reset()],
+          ['plus', 'Zoom in', () => api.current?.zoom(0.75)],
+          ['minus', 'Zoom out', () => api.current?.zoom(1.33)],
+          ['reset', 'Reset view', () => api.current?.reset()],
         ].map(([sym, name, fn]) => (
           <button
             key={name as string}
             type="button"
             aria-label={name as string}
             onClick={fn as () => void}
-            className="grid size-9 place-items-center rounded-full border border-line bg-bg/70 text-lg font-bold backdrop-blur hover:border-gold"
+            className="grid size-9 place-items-center rounded-[3px] border border-line bg-bg/75 text-lg font-bold backdrop-blur hover:border-gold"
           >
-            {sym as string}
+            <Icon name={sym as IconName} />
           </button>
         ))}
       </div>
       {hint && (
-        <p className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-bg/70 px-3 py-1.5 text-xs text-ink-soft backdrop-blur">
+        <p className="pointer-events-none absolute bottom-3 left-3 rounded-[3px] bg-bg/75 px-3 py-1.5 text-xs text-ink-soft backdrop-blur">
           Drag to orbit · Ctrl or ⌘ + scroll to zoom
         </p>
       )}

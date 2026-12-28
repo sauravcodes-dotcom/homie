@@ -38,7 +38,7 @@ export default function Saved() {
 
   return (
     <>
-      <PageHeader eyebrow="Your shortlist" title="Saved" />
+      <PageHeader title="Saved" />
       <div className="shell grid gap-14 pb-20">
         <ErrorNote message={error ?? listings.error} />
         <section>

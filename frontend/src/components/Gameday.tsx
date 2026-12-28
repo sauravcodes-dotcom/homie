@@ -55,7 +55,7 @@ export function Gameday() {
             role="status"
           >
             <div className="shell flex items-center justify-center gap-3 py-2">
-              <p className="display rounded-full bg-[#0c0505]/80 px-4 py-1 text-center text-sm font-extrabold tracking-wide text-gold uppercase sm:text-base">
+              <p className="display rounded-[3px] bg-[#0c0505]/80 px-4 py-1 text-center text-sm font-extrabold tracking-wide text-gold uppercase sm:text-base">
                 ✌ It&rsquo;s a college football Saturday. Fight On!
               </p>
               <button
@@ -65,7 +65,7 @@ export function Gameday() {
                   write('homie-gameday-hidden', laNow().date)
                   setBanner(false)
                 }}
-                className="grid size-7 shrink-0 place-items-center rounded-full bg-[#0c0505]/80 text-gold hover:bg-[#0c0505]"
+                className="grid size-7 shrink-0 place-items-center rounded-[3px] bg-[#0c0505]/80 text-gold hover:bg-[#0c0505]"
               >
                 ×
               </button>

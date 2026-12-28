@@ -47,7 +47,7 @@ export function RoommateNotes({ listing, onPosted }: { listing: ListingDetail; o
       ) : (
         <ul className="mt-6 grid gap-3">
           {listing.feedback.map((f) => (
-            <li key={f.id} className="rounded-2xl bg-surface-2 p-4">
+            <li key={f.id} className="rounded-[4px] bg-surface-2 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <Stars value={f.rating} />
                 <span className="text-xs text-ink-soft">{day(f.created_at, true)}</span>

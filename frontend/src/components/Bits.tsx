@@ -1,7 +1,8 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { Fragment } from 'react'
+import { Icon } from './Icon'
+import Link from 'next/link'
 import type { Benchmark, FairPrice, RiskReport } from '@/lib/api'
 import { usd } from '@/lib/format'
 
@@ -41,7 +42,7 @@ export function StarInput({
           aria-checked={value === n}
           aria-label={`${n} star${n > 1 ? 's' : ''}`}
           onClick={() => onChange(n)}
-          className="rounded-md p-0.5 transition-transform hover:scale-125"
+          className="rounded-[3px] p-0.5 transition-transform hover:scale-125"
         >
           <svg viewBox="0 0 20 20" className="size-7" aria-hidden>
             <path
@@ -94,7 +95,7 @@ export function RiskPanel({ risk }: { risk: RiskReport | null }) {
         {risk.flags.map((f) => (
           <li key={f.code} className="flex gap-2">
             <span
-              className="mt-1.5 size-1.5 shrink-0 rounded-full"
+              className="mt-1.5 size-1.5 shrink-0 rounded-[3px]"
               style={{
                 background:
                   f.severity === 'high' ? 'var(--bad)' : f.severity === 'medium' ? 'var(--warn)' : 'var(--ink-soft)',
@@ -135,21 +136,21 @@ export function FairPricePanel({ fairPrice, rent }: { fairPrice: FairPrice; rent
         <h2 className="font-display text-lg font-bold">Fair price check</h2>
         <FairPriceBadge fairPrice={fairPrice} />
       </div>
-      <div className="relative mt-9 h-2 rounded-full bg-surface-2">
+      <div className="relative mt-9 h-2 rounded-[3px] bg-surface-2">
         <span
-          className="absolute inset-y-0 rounded-full bg-ink-soft/40"
+          className="absolute inset-y-0 rounded-[3px] bg-ink-soft/40"
           style={{ left: at(fairPrice.p25), right: `calc(100% - ${at(fairPrice.p75)})` }}
           aria-hidden
         />
         <span className="absolute -top-1 h-4 w-0.5 bg-ink-soft" style={{ left: at(fairPrice.median) }} aria-hidden />
         <span
-          className="absolute -top-6 -translate-x-1/2 rounded-md bg-gold px-1.5 py-0.5 text-[11px] font-bold text-[#1d0808]"
+          className="absolute -top-6 -translate-x-1/2 rounded-[3px] bg-gold px-1.5 py-0.5 text-[11px] font-bold text-[#1d0808]"
           style={{ left: at(rent) }}
         >
           {usd(rent)}
         </span>
         <span
-          className="absolute -top-1.5 size-5 -translate-x-1/2 rounded-full border-2 border-bg bg-gold"
+          className="absolute -top-1.5 size-5 -translate-x-1/2 rounded-[3px] border-2 border-bg bg-gold"
           style={{ left: at(rent) }}
           aria-hidden
         />
@@ -188,21 +189,21 @@ export function BenchmarkPanel({ benchmark, rent }: { benchmark: Benchmark | nul
         <h2 className="font-display text-lg font-bold">Rent check</h2>
         <span className={`chip ${cls}`}>{verdict}</span>
       </div>
-      <div className="relative mt-8 h-2 rounded-full bg-surface-2">
+      <div className="relative mt-8 h-2 rounded-[3px] bg-surface-2">
         <span
-          className="absolute inset-y-0 rounded-full bg-ink-soft/40"
+          className="absolute inset-y-0 rounded-[3px] bg-ink-soft/40"
           style={{ left: at(benchmark.p25), right: `calc(100% - ${at(benchmark.p75)})` }}
           aria-hidden
         />
         <span className="absolute -top-1 h-4 w-0.5 bg-ink-soft" style={{ left: at(benchmark.median) }} aria-hidden />
         <span
-          className="absolute -top-6 -translate-x-1/2 rounded-md bg-gold px-1.5 py-0.5 text-[11px] font-bold text-[#1d0808]"
+          className="absolute -top-6 -translate-x-1/2 rounded-[3px] bg-gold px-1.5 py-0.5 text-[11px] font-bold text-[#1d0808]"
           style={{ left: at(rent) }}
         >
           {usd(rent)}
         </span>
         <span
-          className="absolute -top-1.5 size-5 -translate-x-1/2 rounded-full border-2 border-bg bg-gold"
+          className="absolute -top-1.5 size-5 -translate-x-1/2 rounded-[3px] border-2 border-bg bg-gold"
           style={{ left: at(rent) }}
           aria-hidden
         />
@@ -227,42 +228,51 @@ export function Empty({ title, children }: { title: string; children?: React.Rea
 export function ErrorNote({ message }: { message: string | null }) {
   if (!message) return null
   return (
-    <p role="alert" className="rounded-xl border border-bad/40 bg-bad/10 px-3.5 py-2.5 text-sm text-bad">
+    <p role="alert" className="rounded-[3px] border border-bad/40 bg-bad/10 px-3.5 py-2.5 text-sm text-bad">
       {message}
     </p>
   )
 }
 
+/** A page's title cut into a limestone lintel, set in a band of brick. The description sits
+ *  below on the stone floor, where it is easy to read. */
 export function PageHeader({
-  eyebrow,
   title,
+  sub,
+  back,
   children,
 }: {
-  eyebrow?: string
   title: string
+  sub?: string
+  back?: { href: string; label: string }
   children?: React.ReactNode
 }) {
   return (
-    <header className="shell pt-12 pb-8">
-      {eyebrow && <p className="text-sm font-bold tracking-widest text-accent uppercase">{eyebrow}</p>}
-      <h1 className="display mt-2 text-[clamp(2.6rem,7vw,5rem)] font-extrabold">
-        {title.split(' ').map((word, i) => (
-          <Fragment key={i}>
-          {i > 0 && ' '}
-          <span className="inline-block overflow-hidden pr-[0.04em] pb-[0.06em] align-bottom">
-            <motion.span
-              className="inline-block"
-              initial={{ y: '110%', rotate: 4 }}
-              animate={{ y: '0%', rotate: 0 }}
-              transition={{ duration: 0.75, delay: 0.05 + i * 0.06, ease: [0.2, 0.9, 0.2, 1] }}
-            >
-              {word}
-            </motion.span>
-          </span>
-          </Fragment>
-        ))}
-      </h1>
-      {children && <div className="mt-4 max-w-2xl text-lg text-ink-soft">{children}</div>}
+    <header>
+      <div className="brick brick-lg">
+        <div className="shell py-6 sm:py-7">
+          <motion.div
+            className="lintel relative border-x px-5 py-4 sm:px-8 sm:py-6"
+            initial={{ y: -12 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {back && (
+              <Link href={back.href} className="mb-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--on-stone-soft)] hover:text-[var(--on-stone)]">
+                <Icon name="back" className="size-3.5" /> {back.label}
+              </Link>
+            )}
+            <h1 className="display carved text-[clamp(2.1rem,5.6vw,4.25rem)]">{title}</h1>
+            {sub && <p className="mt-2 text-[0.98rem] text-[var(--on-stone-soft)]">{sub}</p>}
+          </motion.div>
+        </div>
+      </div>
+      <div className="dentils" aria-hidden />
+      {children && (
+        <div className="shell mt-7">
+          <div className="max-w-3xl text-lg leading-relaxed text-ink-soft">{children}</div>
+        </div>
+      )}
     </header>
   )
 }

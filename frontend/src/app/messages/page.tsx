@@ -4,7 +4,8 @@ import { AnimatePresence, motion } from 'motion/react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
-import { Empty, ErrorNote, VerifiedBadge } from '@/components/Bits'
+import { Empty, ErrorNote, PageHeader, VerifiedBadge } from '@/components/Bits'
+import { Icon } from '@/components/Icon'
 import { get, post, type Conversation, type ConversationDetail, type Message } from '@/lib/api'
 import { useRequireAuth } from '@/lib/auth'
 import { timeAgo } from '@/lib/format'
@@ -156,10 +157,10 @@ function Thread({ id, onActivity }: { id: number; onActivity: () => void }) {
               >
                 <div className="flex max-w-[80%] flex-col items-end">
                   <div
-                    className={`rounded-2xl px-4 py-2.5 whitespace-pre-wrap ${
+                    className={`rounded-[4px] px-4 py-2.5 whitespace-pre-wrap ${
                       m.is_mine
-                        ? `bg-gradient-to-br from-[#b30000] to-cardinal text-[#fff6e3] ${groupEnd ? 'rounded-br-md' : ''}`
-                        : `bg-surface-2 ${groupEnd ? 'rounded-bl-md' : ''}`
+                        ? `bg-gradient-to-br from-[#b30000] to-cardinal text-[#fff6e3] ${groupEnd ? 'rounded-br-[2px]' : ''}`
+                        : `bg-surface-2 ${groupEnd ? 'rounded-bl-[2px]' : ''}`
                     } ${m.is_mine ? '' : 'self-start'}`}
                   >
                     {m.body}
@@ -200,11 +201,11 @@ function Thread({ id, onActivity }: { id: number; onActivity: () => void }) {
               style={{ originX: 0, originY: 1 }}
               aria-label={`${info?.other.display_name ?? 'They'} is typing`}
             >
-              <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md bg-surface-2 px-4 py-3.5">
+              <div className="flex items-center gap-1.5 rounded-[4px] rounded-bl-[2px] bg-surface-2 px-4 py-3.5">
                 {[0, 1, 2].map((d) => (
                   <motion.span
                     key={d}
-                    className="size-2 rounded-full bg-gold"
+                    className="size-2 rounded-[3px] bg-gold"
                     animate={{ y: [0, -5, 0], opacity: [0.4, 1, 0.4] }}
                     transition={{ duration: 0.9, repeat: Infinity, delay: d * 0.15, ease: 'easeInOut' }}
                   />
@@ -252,8 +253,9 @@ function Inbox() {
   if (!ready) return <div className="shell py-12"><div className="skeleton h-96" /></div>
 
   return (
+    <>
+    <PageHeader title="Messages" />
     <div className="shell py-8">
-      <h1 className="display text-5xl font-extrabold">Messages</h1>
       <div className="mt-3"><ErrorNote message={error} /></div>
       {list && list.length === 0 ? (
         <div className="mt-6">
@@ -279,7 +281,7 @@ function Inbox() {
                     <span className="flex items-center gap-2 text-xs text-ink-soft">
                       {timeAgo(c.last_message_at)}
                       {c.unread > 0 && selected !== c.id && (
-                        <span className="rounded-full bg-gold px-1.5 py-0.5 text-[10px] font-bold text-[#1d0808]">{c.unread}</span>
+                        <span className="rounded-[3px] bg-gold px-1.5 py-0.5 text-[10px] font-bold text-[#1d0808]">{c.unread}</span>
                       )}
                     </span>
                   </span>
@@ -293,7 +295,7 @@ function Inbox() {
             {selected ? (
               <>
                 <button type="button" className="mb-3 text-sm font-bold text-accent lg:hidden" onClick={() => router.push('/messages')}>
-                  ← All conversations
+                  <Icon name="back" className="mr-1 inline size-3.5" />All conversations
                 </button>
                 <Thread id={selected} onActivity={load} />
               </>
@@ -304,6 +306,7 @@ function Inbox() {
         </div>
       )}
     </div>
+    </>
   )
 }
 
